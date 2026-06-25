@@ -1,0 +1,15 @@
+[Unit]
+Description=SMS API Proxy (AliDayu -> Alibaba Cloud)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/opt/sendflyer/.venv/bin/python /opt/sms-proxy/proxy.py
+WorkingDirectory=/opt/sms-proxy
+Restart=always
+RestartSec=5
+User=root
+EnvironmentFile=/opt/sms-proxy/.env
+
+[Install]
+WantedBy=multi-user.target
